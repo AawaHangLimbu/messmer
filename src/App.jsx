@@ -1,26 +1,29 @@
 import React, { useState } from "react";
 
-export default function RandomQuoteGenerator() {
-  const quotes = [
-    "Keep learning every day.",
-    "Small progress is still progress.",
-    "Practice makes improvement.",
-    "Stay curious and keep building.",
-    "Every bug teaches something new."
-  ];
+export default function ColorGenerator() {
+  const [color, setColor] = useState("#3498db");
 
-  const [quote, setQuote] = useState(quotes[0]);
-
-  const generateQuote = () => {
-    const randomIndex = Math.floor(Math.random() * quotes.length);
-    setQuote(quotes[randomIndex]);
+  const generateColor = () => {
+    const randomColor =
+      "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, "0");
+    setColor(randomColor);
   };
 
   return (
-    <div style={{ textAlign: "center", padding: "20px" }}>
-      <h2>Random Quote Generator</h2>
-      <p>{quote}</p>
-      <button onClick={generateQuote}>Generate Quote</button>
+    <div
+      style={{
+        backgroundColor: color,
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
+        alignItems: "center",
+        color: "#fff",
+      }}
+    >
+      <h1>Random Color Generator</h1>
+      <p>{color}</p>
+      <button onClick={generateColor}>Generate Color</button>
     </div>
   );
 }
